@@ -1,0 +1,109 @@
+{
+  "name": "env-drift",
+  "displayName": "Env Drift — Multi-Environment Config Diff",
+  "description": "Compares Terraform .tfvars across environments (dev/staging/prod) and flags missing variables and suspicious drift — right in your editor.",
+  "version": "0.1.0",
+  "publisher": "manmohanmirkar123",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manmohanmirkar123/env-drift.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manmohanmirkar123/env-drift/issues"
+  },
+  "homepage": "https://github.com/manmohanmirkar123/env-drift#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "terraform",
+    "tfvars",
+    "drift",
+    "environments",
+    "infrastructure",
+    "iac",
+    "diff"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "envDrift.showMatrix",
+        "title": "Env Drift: Show Environment Matrix"
+      },
+      {
+        "command": "envDrift.refresh",
+        "title": "Env Drift: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "Env Drift",
+      "properties": {
+        "envDrift.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Master switch for Env Drift."
+        },
+        "envDrift.files": {
+          "type": "string",
+          "default": "**/*.tfvars",
+          "description": "Glob for the per-environment config files to compare."
+        },
+        "envDrift.exclude": {
+          "type": "string",
+          "default": "**/.terraform/**",
+          "description": "Glob of paths to ignore when discovering environment files."
+        },
+        "envDrift.ignoreKeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "^region$",
+            "^account_id$",
+            "^profile$",
+            "_arn$",
+            "^environment$",
+            "^env$",
+            "^stage$"
+          ],
+          "description": "Regex patterns for keys that are EXPECTED to differ per environment (won't be flagged)."
+        },
+        "envDrift.suspiciousKeyPattern": {
+          "type": "string",
+          "default": "(enable|disable|protect|public|encrypt|backup|delet|ssl|tls|mfa|secure|retention|multi_?az|force_destroy|skip_)",
+          "description": "Keys matching this regex are treated as high-risk: any difference across environments is flagged as a warning."
+        },
+        "envDrift.validateAgainstVariables": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cross-check each .tfvars file against the variable {} declarations in nearby .tf files: flag undeclared keys (typos) and unset required variables."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./ && node out/parser.test.js && node out/differ.test.js && node out/variables.test.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}

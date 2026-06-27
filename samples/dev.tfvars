@@ -1,0 +1,10 @@
+# Development environment
+region                     = "us-east-1"
+instance_type              = "t3.small"
+instance_typ = "t3.small"
+instance_count             = 1
+enable_deletion_protection = false
+enable_backups             = false
+log_level                  = "debug"
+allowed_cidrs              = ["0.0.0.0/0"]
+enable_monitoring          = true

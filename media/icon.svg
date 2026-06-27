@@ -1,0 +1,25 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3a55"/>
+      <stop offset="1" stop-color="#1b2435"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <!-- three env columns -->
+  <rect x="24" y="34" width="20" height="60" rx="4" fill="#3fb950"/>
+  <rect x="54" y="34" width="20" height="60" rx="4" fill="#d29922"/>
+  <rect x="84" y="34" width="20" height="60" rx="4" fill="#f85149"/>
+  <!-- drift markers: same, suspicious, missing -->
+  <rect x="27" y="44" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+  <rect x="57" y="44" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+  <rect x="87" y="44" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+
+  <rect x="27" y="60" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+  <rect x="57" y="60" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+  <!-- missing in prod -->
+
+  <rect x="27" y="76" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+  <rect x="57" y="76" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+  <rect x="87" y="76" width="14" height="8" rx="2" fill="#0d1117" opacity="0.85"/>
+</svg>
